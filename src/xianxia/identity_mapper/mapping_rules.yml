@@ -1,0 +1,116 @@
+# Identity Mapping Rules - All Integer PPM
+# Phase 1.5+ Specification: All coefficients use ppm (1/1,000,000)
+
+# Base stat mapping coefficients (integer ppm, 1000000 = 1.0)
+base_stats_coeff_ppm:
+  constitution:
+    wood: 1200000
+    fire: 1000000
+    earth: 1300000
+    metal: 900000
+    water: 1100000
+
+  spirit:
+    wood: 1000000
+    fire: 1300000
+    earth: 900000
+    metal: 1100000
+    water: 1200000
+
+  strength:
+    wood: 800000
+    fire: 1000000
+    earth: 1300000
+    metal: 1400000
+    water: 900000
+
+  agility:
+    wood: 1300000
+    fire: 1200000
+    earth: 700000
+    metal: 1000000
+    water: 1100000
+
+  perception:
+    wood: 1100000
+    fire: 1000000
+    earth: 800000
+    metal: 1300000
+    water: 1400000
+
+# Innate constraints
+innate_constraints:
+  wood_weak:
+    - fire_resistance_low
+    - metal_weakness
+
+  fire_weak:
+    - water_resistance_low
+    - earth_cultivation_slow
+
+  earth_weak:
+    - wood_resistance_low
+    - water_mobility_reduced
+
+  metal_weak:
+    - fire_resistance_low
+    - wood_technique_limited
+
+  water_weak:
+    - earth_resistance_low
+    - fire_spell_weak
+
+# Cap modifiers (integer ppm)
+caps:
+  max_stat_bonus_ppm: 50000
+  min_stat_penalty_ppm: -30000
+
+# Application order
+application_order:
+  - base_value
+  - element_multiplier
+  - day_master_bonus
+  - strength_modifier
+  - cap_enforcement
+
+# Day master affinity bonus (integer ppm)
+day_master_affinity_bonus_ppm:
+  jia:
+    stat: strength
+    bonus_ppm: 20000
+  yi:
+    stat: agility
+    bonus_ppm: 20000
+  bing:
+    stat: spirit
+    bonus_ppm: 20000
+  ding:
+    stat: perception
+    bonus_ppm: 20000
+  wu:
+    stat: constitution
+    bonus_ppm: 20000
+  ji:
+    stat: constitution
+    bonus_ppm: 20000
+  geng:
+    stat: strength
+    bonus_ppm: 20000
+  xin:
+    stat: agility
+    bonus_ppm: 20000
+  ren:
+    stat: perception
+    bonus_ppm: 20000
+  gui:
+    stat: spirit
+    bonus_ppm: 20000
+
+# Strength modifier (integer ppm)
+strength_modifier_ppm:
+  strong_threshold_ppm: 600000
+  weak_threshold_ppm: 400000
+  strong_bonus_per_ppm: 5
+  weak_penalty_per_ppm: 5
+  max_bonus_ppm: 30000
+  max_penalty_ppm: -20000

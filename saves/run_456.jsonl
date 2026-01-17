@@ -1,0 +1,8 @@
+{"event_type":"GAME_START","payload":{"kind":"GAME_START","world_seed":456},"metadata":{"timestamp":"","turn":null,"sequence_number":null,"audit_info":null}}
+{"event_type":"METAPHYSICS_PROFILE_CREATED","payload":{"kind":"METAPHYSICS_EFFECT_APPLIED","target_entity_id":"player","innate_stats":{"constitution":970000,"spirit":970000,"strength":970000,"agility":970000,"perception":970000},"constraints":["metal_weakness","fire_resistance_low","weak_constitution"]},"metadata":{"timestamp":"","turn":0,"sequence_number":null,"audit_info":null}}
+{"event_type":"LOCATION_MOVE","payload":{"kind":"LOCATION_MOVE","entity_id":"player","from_location":"origin","to_location":"forest","reason":null},"metadata":{"timestamp":"T1:00","turn":1,"sequence_number":null,"audit_info":null}}
+{"event_type":"TURN_END","payload":{"kind":"TURN_END","turn_count":1},"metadata":{"timestamp":"","turn":1,"sequence_number":null,"audit_info":null}}
+{"event_type":"LOCATION_MOVE","payload":{"kind":"LOCATION_MOVE","entity_id":"player","from_location":"origin","to_location":"forest","reason":null},"metadata":{"timestamp":"T2:00","turn":2,"sequence_number":null,"audit_info":null}}
+{"event_type":"TURN_END","payload":{"kind":"TURN_END","turn_count":2},"metadata":{"timestamp":"","turn":2,"sequence_number":null,"audit_info":null}}
+{"event_type":"LOCATION_MOVE","payload":{"kind":"LOCATION_MOVE","entity_id":"player","from_location":"origin","to_location":"forest","reason":null},"metadata":{"timestamp":"T3:00","turn":3,"sequence_number":null,"audit_info":null}}
+{"event_type":"TURN_END","payload":{"kind":"TURN_END","turn_count":3},"metadata":{"timestamp":"","turn":3,"sequence_number":null,"audit_info":null}}

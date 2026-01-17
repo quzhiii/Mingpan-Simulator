@@ -1,0 +1,34 @@
+# Invariant 异常白名单
+# 允许破坏某些 invariant 的特殊情况
+
+# 允许不遵循常规规则的事件类型
+allowed_events:
+  - GAME_START       # 游戏初始化可能违反常规规则
+  - METAPHYSICS_EFFECT_APPLIED  # 命理效果可能直接赋予资源
+  - REINCARNATION_EXECUTE  # 轮世重置状态
+  - HEAL            # 治疗事件允许增加 HP
+
+# HP 增加异常白名单（除 HEAL 外允许增加 HP 的事件）
+hp_increase_exceptions:
+  - METAPHYSICS_EFFECT_APPLIED  # 命理效果可能增加 HP 上限
+
+# HP 超过上限异常白名单
+hp_exceed_max_exceptions:
+  - METAPHYSICS_EFFECT_APPLIED  # 命理效果可能临时突破上限
+
+# 凡人禁止进入的目的地
+mortal_forbidden_destinations:
+  - celestial_realm
+  - immortal_palace
+  - demon_world
+  - abyss
+
+# 资源凭空生成的例外情况
+resource_creation_exceptions:
+  - GAME_START
+  - CULTIVATION_BREAKTHROUGH  # 突破可能获得额外资源
+
+# 行动合法性例外
+action_legality_exceptions:
+  # 特殊事件允许忽略背包检查
+  - METAPHYSICS_EFFECT_APPLIED

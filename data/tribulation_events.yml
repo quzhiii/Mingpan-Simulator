@@ -1,0 +1,454 @@
+# Tribulation Events Configuration
+# Phase C - Mortal Tribulation Event Pool
+# All weights use ppm (parts per million, 1/1000000)
+
+# Categories of tribulation events for mortals
+categories:
+  physical_illness:
+    name: "Physical Illness"
+    base_weight_ppm: 300000  # 30% base chance
+    description: "Health challenges that test the body"
+
+  financial_hardship:
+    name: "Financial Hardship"
+    base_weight_ppm: 250000  # 25% base chance
+    description: "Economic difficulties that test character"
+
+  family_crisis:
+    name: "Family Crisis"
+    base_weight_ppm: 200000  # 20% base chance
+    description: "Family situations that test relationships"
+
+  social_conflict:
+    name: "Social Conflict"
+    base_weight_ppm: 150000  # 15% base chance
+    description: "Social challenges that test wisdom"
+
+  natural_disaster:
+    name: "Natural Disaster"
+    base_weight_ppm: 100000  # 10% base chance
+    description: "Environmental challenges that test survival"
+
+# Specific tribulation events
+events:
+  # Physical Illness Events
+  - id: "childhood_fever"
+    name: "Childhood Fever"
+    category: "physical_illness"
+    description: "A severe fever strikes during childhood."
+    trigger:
+      turn_min: 1
+      turn_max: 10
+      required_realms: ["mortal"]
+      one_time: true
+    outcomes:
+      - type: "stat_change"
+        stat: "constitution"
+        amount_ppm: -100000  # Temporary -10%
+      - type: "karma_change"
+        values:
+          perseverance: 50000
+      - type: "time_cost"
+        turns: 2
+    recovery:
+      possible: true
+      base_recovery_rate_ppm: 700000  # 70% base recovery chance
+      recovery_actions:
+        - id: "rest_recovery"
+          name: "Rest and Recover"
+          recovery_bonus_ppm: 200000
+          time_cost: 3
+        - id: "herbal_medicine"
+          name: "Seek Herbal Medicine"
+          recovery_bonus_ppm: 300000
+          requires_item: "basic_herbs"
+          time_cost: 1
+
+  - id: "chronic_illness"
+    name: "Chronic Illness"
+    category: "physical_illness"
+    description: "A lingering illness affects daily life."
+    trigger:
+      turn_min: 5
+      turn_max: 30
+      required_realms: ["mortal"]
+      karma_threshold:
+        virtue: 300000  # Triggers if virtue below 30%
+    outcomes:
+      - type: "stat_change"
+        stat: "constitution"
+        amount_ppm: -200000  # -20%
+      - type: "stat_change"
+        stat: "spirit"
+        amount_ppm: -150000  # -15%
+      - type: "max_essence_reduction"
+        amount_ppm: -100000
+    recovery:
+      possible: true
+      base_recovery_rate_ppm: 400000  # 40% base - harder to recover
+      recovery_actions:
+        - id: "seek_doctor"
+          name: "Seek Doctor"
+          recovery_bonus_ppm: 150000
+          cost_gold: 50
+        - id: "cultivation_healing"
+          name: "Cultivation Healing"
+          recovery_bonus_ppm: 350000
+          requires_realm_min: "qi_condensation"
+
+  # Financial Hardship Events
+  - id: "family_poverty"
+    name: "Family Poverty"
+    category: "financial_hardship"
+    description: "The family falls into difficult financial times."
+    trigger:
+      turn_min: 3
+      turn_max: 15
+      required_realms: ["mortal"]
+      one_time: true
+    outcomes:
+      - type: "gold_loss"
+        amount_ppm: -300000  # Lose 30% of gold
+      - type: "karma_change"
+        values:
+          perseverance: 80000
+          humility: 60000
+      - type: "lock_feature"
+        feature: "school_education"
+    resolution:
+      options:
+        - id: "work_hard"
+          name: "Work Hard to Support Family"
+          requirements:
+            strength_min_ppm: 1000000
+          outcomes:
+            - type: "karma_change"
+              values:
+                perseverance: 100000
+                family_love: 80000
+            - type: "time_cost"
+              turns: 5
+            - type: "unlock_feature"
+              feature: "work_ethic_trait"
+        - id: "seek_help"
+          name: "Seek Help from Relatives"
+          outcomes:
+            - type: "karma_change"
+              values:
+                humility: 70000
+            - type: "social_debt"
+              amount: 1
+
+  - id: "business_failure"
+    name: "Business Failure"
+    category: "financial_hardship"
+    description: "A family business venture fails catastrophically."
+    trigger:
+      turn_min: 15
+      turn_max: 40
+      required_realms: ["mortal"]
+      one_time: true
+    outcomes:
+      - type: "gold_loss"
+        amount: 500  # Fixed amount
+      - type: "social_status_change"
+        amount: -1
+      - type: "karma_change"
+        values:
+          caution: 90000
+          wisdom: 50000
+
+  # Family Crisis Events
+  - id: "parent_illness"
+    name: "Parent Illness"
+    category: "family_crisis"
+    description: "A parent falls seriously ill."
+    trigger:
+      turn_min: 8
+      turn_max: 25
+      required_realms: ["mortal"]
+      one_time: true
+    outcomes:
+      - type: "karma_change"
+        values:
+          family_love: 100000
+          compassion: 80000
+      - type: "time_cost"
+        turns: 3  # Time spent caring
+    resolution:
+      options:
+        - id: "care_personally"
+          name: "Personally Care for Parent"
+          outcomes:
+            - type: "karma_change"
+              values:
+                filial_piety: 150000
+                compassion: 100000
+            - type: "time_cost"
+              turns: 5
+            - type: "special_reward"
+              reward_type: "karma_merit"
+              value_ppm: 80000
+        - id: "hire_caregiver"
+          name: "Hire Professional Caregiver"
+          requirements:
+            min_gold: 100
+          outcomes:
+            - type: "gold_loss"
+              amount: 80
+            - type: "karma_change"
+              values:
+                filial_piety: 50000
+
+  - id: "sibling_rivalry"
+    name: "Sibling Rivalry"
+    category: "family_crisis"
+    description: "Conflict with siblings over family resources."
+    trigger:
+      turn_min: 10
+      turn_max: 35
+      required_realms: ["mortal"]
+    outcomes:
+      - type: "karma_change"
+        values:
+          family_harmony: -70000
+      - type: "social_status_change"
+        amount: -1
+    resolution:
+      options:
+        - id: "yield_gracefully"
+          name: "Yield to Maintain Harmony"
+          outcomes:
+            - type: "karma_change"
+              values:
+                humility: 120000
+                family_harmony: 100000
+            - type: "stat_change"
+              stat: "spirit"
+              amount_ppm: 50000
+        - id: "stand_ground"
+          name: "Stand Your Ground"
+          outcomes:
+            - type: "karma_change"
+              values:
+                determination: 100000
+                family_harmony: -50000
+            - type: "stat_change"
+              stat: "strength"
+              amount_ppm: 80000
+
+  # Social Conflict Events
+  - id: "village_bullying"
+    name: "Village Bullying"
+    category: "social_conflict"
+    description: "Local bullies target you or your family."
+    trigger:
+      turn_min: 5
+      turn_max: 20
+      required_realms: ["mortal"]
+    outcomes:
+      - type: "karma_change"
+        values:
+          courage: -40000
+      - type: "social_status_change"
+        amount: -1
+    resolution:
+      options:
+        - id: "confront_bullies"
+          name: "Confront the Bullies"
+          requirements:
+            strength_min_ppm: 1100000
+          outcomes:
+            - type: "karma_change"
+              values:
+                courage: 150000
+                justice: 100000
+            - type: "stat_change"
+              stat: "constitution"
+              amount_ppm: -50000  # Potential injury
+            - type: "social_status_change"
+              amount: 2
+        - id: "seek_authority"
+          name: "Report to Village Elder"
+          outcomes:
+            - type: "karma_change"
+              values:
+                wisdom: 70000
+                caution: 50000
+            - type: "social_status_change"
+              amount: 1
+        - id: "endure_quietly"
+          name: "Endure Quietly"
+          outcomes:
+            - type: "karma_change"
+              values:
+                perseverance: 80000
+                patience: 60000
+            - type: "stat_change"
+              stat: "spirit"
+              amount_ppm: -30000
+
+  - id: "false_accusation"
+    name: "False Accusation"
+    category: "social_conflict"
+    description: "You are falsely accused of wrongdoing."
+    trigger:
+      turn_min: 15
+      turn_max: 50
+      required_realms: ["mortal"]
+    outcomes:
+      - type: "karma_change"
+        values:
+          injustice: 100000
+      - type: "social_status_change"
+        amount: -2
+    resolution:
+      options:
+        - id: "defend_honor"
+          name: "Defend Your Honor"
+          requirements:
+            perception_min_ppm: 1100000
+          outcomes:
+            - type: "karma_change"
+              values:
+                courage: 120000
+                justice: 90000
+            - type: "clear_accusation"
+            - type: "social_status_change"
+              amount: 3
+        - id: "accept_fate"
+          name: "Accept Unjust Fate"
+          outcomes:
+            - type: "karma_change"
+              values:
+                patience: 100000
+                endurance: 80000
+            - type: "special_reward"
+              reward_type: "hidden_cultivation_opportunity"
+
+  # Natural Disaster Events
+  - id: "flood_disaster"
+    name: "Flood Disaster"
+    category: "natural_disaster"
+    description: "A severe flood affects the region."
+    trigger:
+      turn_min: 20
+      turn_max: 60
+      required_realms: ["mortal"]
+      one_time: true
+      random_chance_ppm: 50000  # 5% chance per eligible turn
+    outcomes:
+      - type: "gold_loss"
+        amount_ppm: -200000
+      - type: "time_cost"
+        turns: 4
+      - type: "karma_change"
+        values:
+          survival_instinct: 100000
+    resolution:
+      options:
+        - id: "help_others"
+          name: "Help Others Despite Own Loss"
+          requirements:
+            strength_min_ppm: 1050000
+          outcomes:
+            - type: "karma_change"
+              values:
+                compassion: 150000
+                heroism: 120000
+            - type: "special_reward"
+              reward_type: "karma_merit"
+              value_ppm: 150000
+            - type: "time_cost"
+              turns: 3
+        - id: "focus_on_survival"
+          name: "Focus on Family Survival"
+          outcomes:
+            - type: "karma_change"
+              values:
+                pragmatism: 80000
+                family_love: 60000
+
+  - id: "drought_famine"
+    name: "Drought and Famine"
+    category: "natural_disaster"
+    description: "Extended drought causes food shortages."
+    trigger:
+      turn_min: 25
+      turn_max: 70
+      required_realms: ["mortal"]
+      one_time: true
+    outcomes:
+      - type: "stat_change"
+        stat: "constitution"
+        amount_ppm: -150000  # Malnutrition
+      - type: "gold_loss"
+        amount_ppm: -400000  # Food prices spike
+      - type: "karma_change"
+        values:
+          endurance: 90000
+    resolution:
+      options:
+        - id: "share_food"
+          name: "Share Limited Food with Neighbors"
+          requirements:
+            min_gold: 30
+          outcomes:
+            - type: "karma_change"
+              values:
+                generosity: 140000
+                virtue: 100000
+            - type: "gold_loss"
+              amount: 20
+            - type: "special_reward"
+              reward_type: "reputation"
+              value: "village_benefactor"
+        - id: "hoard_survival"
+          name: "Hoard for Family Survival"
+          outcomes:
+            - type: "karma_change"
+              values:
+                pragmatism: 70000
+                family_love: 50000
+            - type: "karma_change"
+              values:
+                generosity: -40000
+
+# Tribulation modifiers based on karma
+karma_modifiers:
+  high_virtue:  # If virtue > 70%
+    recovery_rate_bonus_ppm: 100000  # +10% recovery
+    social_support_chance_ppm: 200000  # +20% chance of help
+  low_virtue:  # If virtue < 30%
+    hardship_frequency_multiplier_ppm: 1300000  # 1.3x more frequent
+  high_perseverance:  # If perseverance > 70%
+    stat_loss_reduction_ppm: 200000  # -20% stat loss
+  high_family_love:  # If family_love > 60%
+    family_crisis_frequency_reduction_ppm: -300000  # -30% family crises
+
+# Tribulation milestones - progression through mortal life
+milestones:
+  - id: "survive_5_tribulations"
+    name: "Trial Survivor"
+    description: "Survived 5 major tribulations"
+    required_count: 5
+    rewards:
+      - type: "karma_change"
+        values:
+          perseverance: 200000
+          wisdom: 100000
+      - type: "stat_boost"
+        stat: "spirit"
+        amount_ppm: 100000
+
+  - id: "survive_10_tribulations"
+    name: "Tribulation Master"
+    description: "Survived 10 major tribulations"
+    required_count: 10
+    rewards:
+      - type: "special_title"
+        title: "tribulation_veteran"
+      - type: "unlock_feature"
+        feature: "cultivation_opportunity"
+      - type: "karma_merit"
+        value_ppm: 200000

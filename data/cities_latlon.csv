@@ -1,0 +1,16 @@
+city_name,country,latitude,longitude,tz
+Luoyang,CN,34.61968,112.45404,Asia/Shanghai
+Beijing,CN,39.9042,116.4074,Asia/Shanghai
+Shanghai,CN,31.2304,121.4737,Asia/Shanghai
+Xi'an,CN,34.3416,108.9398,Asia/Shanghai
+Chengdu,CN,30.5728,104.0668,Asia/Shanghai
+Guangzhou,CN,23.1291,113.2644,Asia/Shanghai
+Nanjing,CN,32.0603,118.7969,Asia/Shanghai
+Hangzhou,CN,30.2741,120.1551,Asia/Shanghai
+Kaifeng,CN,34.7971,114.3075,Asia/Shanghai
+Anyang,CN,36.0979,114.3927,Asia/Shanghai
+New York,US,40.7128,-74.006,America/New_York
+London,GB,51.5074,-0.1278,Europe/London
+Tokyo,JP,35.6762,139.6503,Asia/Tokyo
+Paris,FR,48.8566,2.3522,Europe/Paris
+Sydney,AU,-33.8688,151.2093,Australia/Sydney

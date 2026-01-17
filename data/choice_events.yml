@@ -1,0 +1,168 @@
+# Choice Events Configuration
+# Phase B - Choice Engine
+# All weights use ppm (parts per million, 1/1000000)
+
+events:
+  # 早期抉择 - 入门选择
+  - id: "first_master_choice"
+    name: "First Master Choice"
+    description: "A wandering cultivator offers to take you as a disciple."
+    trigger:
+      turn_min: 1
+      turn_max: 5
+      required_realms: ["mortal"]
+      one_time: true
+    choices:
+      - id: "accept_master_qi"
+        text: "Accept the Qi Condensation master"
+        outcomes:
+          - type: "karma_change"
+            values:
+              benevolence: 50000
+              wisdom: 30000
+          - type: "unlock_location"
+            location: "sect_qi"
+          - type: "add_item"
+            item_id: "basic_manual"
+            quantity: 1
+      - id: "accept_master_body"
+        text: "Accept the Body Refinement master"
+        outcomes:
+          - type: "karma_change"
+            values:
+              courage: 60000
+              strength: 40000
+          - type: "unlock_location"
+            location: "sect_body"
+          - type: "stat_boost"
+            stat: "constitution"
+            amount_ppm: 50000
+      - id: "decline_master"
+        text: "Decline and wander alone"
+        outcomes:
+          - type: "karma_change"
+            values:
+              freedom: 100000
+          - type: "add_item"
+            item_id: "wandering_map"
+            quantity: 1
+
+  # 道德抉择 - 救人或夺宝
+  - id: "moral_choice_merchant"
+    name: "Merchant Ambush"
+    description: "You find an injured merchant surrounded by bandits. His cargo contains rare herbs."
+    trigger:
+      turn_min: 5
+      turn_max: 20
+      required_locations: ["forest", "road"]
+      one_time: true
+    choices:
+      - id: "save_merchant"
+        text: "Save the merchant from bandits"
+        requirements:
+          strength_min_ppm: 1100000  # 10% above baseline
+        outcomes:
+          - type: "karma_change"
+            values:
+              benevolence: 80000
+              courage: 50000
+          - type: "add_item"
+            item_id: "merchants_gratitude"
+            quantity: 1
+          - type: "hp_change"
+            amount_ppm: -20000  # Potential injury
+      - id: "take_loot"
+        text: "Wait for bandits to leave, then take the herbs"
+        outcomes:
+          - type: "karma_change"
+            values:
+              benevolence: -50000
+              greed: 70000
+          - type: "add_item"
+            item_id: "rare_herbs"
+            quantity: 3
+      - id: "ignore_and_leave"
+        text: "This is none of your business"
+        outcomes:
+          - type: "karma_change"
+            values:
+              caution: 40000
+
+  # 修炼抉择 - 快速突破或稳健修炼
+  - id: "cultivation_method_choice"
+    name: "Cultivation Dilemma"
+    description: "You've found an ancient manual with risky but powerful techniques."
+    trigger:
+      turn_min: 15
+      turn_max: 40
+      required_realms: ["qi_condensation", "body_refinement"]
+      one_time: true
+    choices:
+      - id: "risky_breakthrough"
+        text: "Attempt the risky breakthrough technique"
+        requirements:
+          perception_min_ppm: 1200000
+        outcomes:
+          - type: "karma_change"
+            values:
+              ambition: 80000
+              courage: 60000
+          - type: "realm_chance"
+            success_rate_ppm: 400000  # 40% success
+            success_outcome:
+              type: "cultivation_breakthrough"
+            failure_outcome:
+              type: "hp_change"
+              amount_ppm: -50000  # Severe injury
+      - id: "steady_cultivation"
+        text: "Continue with safe, steady cultivation"
+        outcomes:
+          - type: "karma_change"
+            values:
+              patience: 70000
+              wisdom: 40000
+          - type: "add_item"
+            item_id: "cultivation_aid"
+            quantity: 1
+
+  # 业力重大抉择
+  - id: "major_karma_choice"
+    name: "Village Crisis"
+    description: "A plague strikes a nearby village. You know a cure but it requires rare ingredients."
+    trigger:
+      turn_min: 30
+      turn_max: 60
+      one_time: true
+    choices:
+      - id: "sacrifice_for_cure"
+        text: "Use your personal stash of rare herbs to cure them"
+        requirements:
+          has_item: "rare_herbs"
+          min_quantity: 3
+        outcomes:
+          - type: "karma_change"
+            values:
+              benevolence: 150000
+              sacrifice: 100000
+          - type: "remove_item"
+            item_id: "rare_herbs"
+            quantity: 3
+          - type: "special_reward"
+            reward_type: "karma_merit"
+            value_ppm: 100000
+      - id: "ignore_plague"
+        text: "This is not your burden to bear"
+        outcomes:
+          - type: "karma_change"
+            values:
+              benevolence: -80000
+              detachment: 50000
+      - id: "help_find_cure"
+        text: "Help them search for alternative treatments"
+        outcomes:
+          - type: "karma_change"
+            values:
+              benevolence: 60000
+              wisdom: 30000
+          - type: "time_cost"
+            turns: 5

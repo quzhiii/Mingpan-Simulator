@@ -1,0 +1,34 @@
+{
+  "birth_info": {
+    "datetime": "1992-08-19T08:00:00",
+    "city": "Beijing",
+    "timezone": "Asia/Shanghai",
+    "true_solar_time": "1992-08-19T08:11:19.223345"
+  },
+  "bazi": {
+    "day_master": "ding",
+    "element_vector_ppm": {
+      "wood": 0,
+      "fire": 50000,
+      "earth": 0,
+      "metal": 100000,
+      "water": 850000
+    },
+    "dm_strength_ppm": 200000,
+    "favored_elements": [
+      "fire"
+    ]
+  },
+  "innate_stats": {
+    "constitution": 970000,
+    "spirit": 970000,
+    "strength": 970000,
+    "agility": 970000,
+    "perception": 970000
+  },
+  "constraints": [
+    "metal_weakness",
+    "fire_resistance_low",
+    "weak_constitution"
+  ]
+}

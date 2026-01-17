@@ -1,0 +1,504 @@
+# 现实世界事件包 - Real World Events
+# 人生磨难：从出生到死亡的凡人旅程
+# 包含：学业、事业、健康、家庭、意外等主题
+
+version: "1.0"
+description: "Real world tribulation events for mortal life phase"
+
+events:
+  # ==================== 学业篇 ====================
+  - id: rw_school_exam_fail
+    tags: [school, setback, teen]
+    base_weight_ppm: 80000  # 8%
+    text: "你在重要考试中失利了。成绩单上鲜红的分数让你感到天旋地转，父母失望的眼神更让你心如刀割。"
+    options:
+      - text: "刻苦补习"
+        effects:
+          - {stat: sanity, delta: -10000}
+          - {stat: time, delta: -20000}
+          - tag: study_hard
+      - text: "接受现实"
+        effects:
+          - {stat: sanity, delta: -5000}
+          - {stat: karma_anger, delta: 50000}
+
+  - id: rw_school_bully
+    tags: [school, conflict, teen]
+    base_weight_ppm: 60000
+    text: "学校里的恶霸把你堵在角落，抢走了你的午餐钱。周围的同学冷眼旁观，没有一个人站出来帮你。"
+    options:
+      - text: "忍气吞声"
+        effects:
+          - {stat: sanity, delta: -15000}
+          - {stat: karma_ignorance, delta: 80000}
+      - text: "奋起反抗"
+        effects:
+          - {stat: health, delta: -30000}
+          - {stat: karma_anger, delta: 60000}
+          - {stat: sanity, delta: 10000}
+
+  - id: rw_school_graduation
+    tags: [school, milestone, young_adult]
+    base_weight_ppm: 100000  # 10%
+    text: "毕业典礼上，你看着熟悉的校园，心中百感交集。这是青春的终点，也是人生的起点。"
+    options:
+      - text: "继续深造"
+        effects:
+          - {stat: money, delta: -100000}
+          - {stat: time, delta: -30000}
+          - tag: pursue_education
+      - text: "步入社会"
+        effects:
+          - {stat: money, delta: 50000}
+          - {stat: karma_virtue, delta: 30000}
+
+  # ==================== 事业篇 ====================
+  - id: rw_job_layoff
+    tags: [career, setback, adult]
+    base_weight_ppm: 90000
+    text: "公司裁员的通知单放在你桌上。多年的辛勤工作换来的只是一句'市场环境不好'。房贷、车贷、家庭开支像山一样压下来。"
+    options:
+      - text: "积极求职"
+        effects:
+          - {stat: sanity, delta: -20000}
+          - {stat: money, delta: -80000}
+          - {stat: time, delta: -10000}
+      - text: "自主创业"
+        effects:
+          - {stat: money, delta: -200000}
+          - {stat: karma_greed, delta: 40000}
+          - tag: entrepreneurship
+
+  - id: rw_work_overtime
+    tags: [career, burnout, adult]
+    base_weight_ppm: 120000  # 12%
+    text: "又是凌晨两点，办公室只剩下你和一盏孤灯。项目deadline越来越近，身体已经发出警报，但你知道不能停下来。"
+    options:
+      - text: "继续加班"
+        effects:
+          - {stat: health, delta: -40000}
+          - {stat: money, delta: 100000}
+          - {stat: karma_ignorance, delta: 50000}
+      - text: "注意身体"
+        effects:
+          - {stat: money, delta: -50000}
+          - {stat: health, delta: 20000}
+          - {stat: karma_virtue, delta: 40000}
+
+  - id: rw_work_promotion
+    tags: [career, milestone, adult]
+    base_weight_ppm: 70000
+    text: "你的努力终于得到认可，升职通知下来了。但同时也意味着更大的压力和更长的工时。"
+    options:
+      - text: "欣然接受"
+        effects:
+          - {stat: money, delta: 200000}
+          - {stat: sanity, delta: -10000}
+          - {stat: karma_pride, delta: 50000}
+      - text: "婉拒升职"
+        effects:
+          - {stat: karma_virtue, delta: 60000}
+          - {stat: sanity, delta: 20000}
+
+  # ==================== 健康篇 ====================
+  - id: rw_health_illness
+    tags: [health, setback, all_ages]
+    base_weight_ppm: 100000  # 10%
+    text: "一场突如其来的大病让你躺在了病床上。看着天花板，你开始思考生命的意义。"
+    options:
+      - text: "积极配合治疗"
+        effects:
+          - {stat: health, delta: -50000}
+          - {stat: money, delta: -150000}
+          - {stat: karma_virtue, delta: 50000}
+      - text: "寻求偏方"
+        effects:
+          - {stat: health, delta: -30000}
+          - {stat: money, delta: -50000}
+          - {stat: karma_ignorance, delta: 70000}
+
+  - id: rw_health_injury
+    tags: [health, accident, all_ages]
+    base_weight_ppm: 50000
+    text: "一场意外让你受了伤。康复的过程漫长而痛苦，但你必须坚强面对。"
+    options:
+      - text: "耐心康复"
+        effects:
+          - {stat: health, delta: -40000}
+          - {stat: time, delta: -40000}
+          - {stat: karma_virtue, delta: 60000}
+      - text: "强忍痛苦"
+        effects:
+          - {stat: health, delta: -60000}
+          - {stat: sanity, delta: -20000}
+          - {stat: karma_anger, delta: 40000}
+
+  # ==================== 家庭篇 ====================
+  - id: rw_family_death_parent
+    tags: [family, tragedy, adult]
+    base_weight_ppm: 40000
+    text: "父母去世的消息如晴天霹雳。葬礼上，你看着遗像中熟悉的面孔，泪水止不住地流下。"
+    options:
+      - text: "悲痛欲绝"
+        effects:
+          - {stat: sanity, delta: -80000}
+          - {stat: karma_virtue, delta: 100000}
+          - tag: filial_grief
+      - text: "坚强面对"
+        effects:
+          - {stat: sanity, delta: -30000}
+          - {stat: karma_ignorance, delta: 50000}
+
+  - id: rw_family_divorce
+    tags: [family, setback, adult]
+    base_weight_ppm: 60000
+    text: "法院的离婚判决书放在桌上。一段感情走到了尽头，留下的只有回忆和伤痛。"
+    options:
+      - text: "和平分手"
+        effects:
+          - {stat: sanity, delta: -20000}
+          - {stat: money, delta: -100000}
+          - {stat: karma_virtue, delta: 50000}
+      - text: "争夺到底"
+        effects:
+          - {stat: sanity, delta: -40000}
+          - {stat: money, delta: -300000}
+          - {stat: karma_anger, delta: 80000}
+          - {stat: karma_greed, delta: 60000}
+
+  - id: rw_family_childbirth
+    tags: [family, milestone, adult]
+    base_weight_ppm: 80000
+    text: "新生命的到来让你充满喜悦，但同时也意味着沉重的责任。深夜的婴儿哭声成了常态。"
+    options:
+      - text: "精心照料"
+        effects:
+          - {stat: sanity, delta: -10000}
+          - {stat: money, delta: -100000}
+          - {stat: karma_virtue, delta: 80000}
+          - tag: parental_love
+      - text: "雇人照看"
+        effects:
+          - {stat: money, delta: -200000}
+          - {stat: karma_greed, delta: 30000}
+
+  # ==================== 情感篇 ====================
+  - id: rw_love_rejection
+    tags: [love, setback, teen]
+    base_weight_ppm: 90000
+    text: "表白被拒绝的那一刻，你的世界仿佛崩塌了。对方礼貌而疏离的话语如刀割般刺痛你的心。"
+    options:
+      - text: "继续追求"
+        effects:
+          - {stat: sanity, delta: -30000}
+          - {stat: karma_ignorance, delta: 60000}
+          - {stat: karma_anger, delta: 30000}
+      - text: "放手祝福"
+        effects:
+          - {stat: sanity, delta: -10000}
+          - {stat: karma_virtue, delta: 70000}
+
+  - id: rw_love_betrayal
+    tags: [love, tragedy, adult]
+    base_weight_ppm: 50000
+    text: "发现背叛的那一刻，你的信任支离破碎。曾经的海誓山盟变成了最锋利的刀刃。"
+    options:
+      - text: "愤怒质问"
+        effects:
+          - {stat: sanity, delta: -50000}
+          - {stat: karma_anger, delta: 100000}
+          - tag: betrayal_anger
+      - text: "默默离开"
+        effects:
+          - {stat: sanity, delta: -30000}
+          - {stat: karma_virtue, delta: 80000}
+          - {stat: karma_ignorance, delta: 40000}
+
+  # ==================== 财务篇 ====================
+  - id: rw_finance_debt
+    tags: [finance, setback, adult]
+    base_weight_ppm: 70000
+    text: "债务越积越多，催债电话一个接一个。你感觉自己陷入了一个无法逃脱的漩涡。"
+    options:
+      - text: "努力工作还债"
+        effects:
+          - {stat: money, delta: 100000}
+          - {stat: sanity, delta: -20000}
+          - {stat: karma_virtue, delta: 60000}
+      - text: "借钱还债"
+        effects:
+          - {stat: karma_greed, delta: 80000}
+          - {stat: sanity, delta: -10000}
+          - tag: debt_cycle
+
+  - id: rw_finance_scam
+    tags: [finance, accident, all_ages]
+    base_weight_ppm: 40000
+    text: "你发现自己被骗了。辛苦攒下的积蓄就这样消失了，悔恨和愤怒交织在一起。"
+    options:
+      - text: "报警维权"
+        effects:
+          - {stat: money, delta: -200000}
+          - {stat: karma_anger, delta: 70000}
+          - {stat: sanity, delta: -20000}
+      - text: "自认倒霉"
+        effects:
+          - {stat: money, delta: -200000}
+          - {stat: karma_ignorance, delta: 60000}
+
+  - id: rw_finance_lottery
+    tags: [finance, luck, all_ages]
+    base_weight_ppm: 20000  # 稀有事件
+    text: "你中奖了！这笔意外之财让你看到了改变命运的机会。"
+    options:
+      - text: "理性投资"
+        effects:
+          - {stat: money, delta: 500000}
+          - {stat: karma_virtue, delta: 50000}
+          - tag: wise_investment
+      - text: "挥霍享受"
+        effects:
+          - {stat: money, delta: 200000}
+          - {stat: karma_greed, delta: 90000}
+          - {stat: karma_anger, delta: 30000}
+
+  # ==================== 社会篇 ====================
+  - id: rw_social_betrayal
+    tags: [social, setback, adult]
+    base_weight_ppm: 60000
+    text: "最信任的朋友在关键时刻背叛了你。友情的裂痕难以弥补，你开始怀疑人与人之间的信任。"
+    options:
+      - text: "原谅对方"
+        effects:
+          - {stat: sanity, delta: 10000}
+          - {stat: karma_virtue, delta: 90000}
+          - tag: forgiveness
+      - text: "断绝关系"
+        effects:
+          - {stat: sanity, delta: -20000}
+          - {stat: karma_anger, delta: 70000}
+
+  - id: rw_social_isolation
+    tags: [social, setback, all_ages]
+    base_weight_ppm: 50000
+    text: "你发现自己越来越孤独。社交圈逐渐缩小，朋友疏远，家人疏离。你开始怀疑自己的价值。"
+    options:
+      - text: "主动社交"
+        effects:
+          - {stat: sanity, delta: 20000}
+          - {stat: time, delta: -10000}
+          - {stat: karma_virtue, delta: 40000}
+      - text: "接受孤独"
+        effects:
+          - {stat: sanity, delta: -30000}
+          - {stat: karma_ignorance, delta: 50000}
+
+  # ==================== 老年篇 ====================
+  - id: rw_aging_retirement
+    tags: [aging, milestone, elderly]
+    base_weight_ppm: 80000
+    text: "退休证书放在桌上，几十年的工作生涯画上句号。突如其来的空闲让你感到无所适从。"
+    options:
+      - text: "培养爱好"
+        effects:
+          - {stat: sanity, delta: 30000}
+          - {stat: karma_virtue, delta: 60000}
+          - tag: peaceful_retirement
+      - text: "继续工作"
+        effects:
+          - {stat: health, delta: -20000}
+          - {stat: money, delta: 50000}
+          - {stat: karma_greed, delta: 40000}
+
+  - id: rw_aging_loneliness
+    tags: [aging, setback, elderly]
+    base_weight_ppm: 70000
+    text: "子女成家立业后，陪伴你的只有空荡荡的房子和收音机里的声音。孤独感如潮水般涌来。"
+    options:
+      - text: "参加社区活动"
+        effects:
+          - {stat: sanity, delta: 20000}
+          - {stat: karma_virtue, delta: 50000}
+      - text: "独自在家"
+        effects:
+          - {stat: sanity, delta: -40000}
+          - {stat: karma_ignorance, delta: 60000}
+
+  - id: rw_aging_reflection
+    tags: [aging, milestone, elderly]
+    base_weight_ppm: 60000
+    text: "回首一生，有得有失，有喜有悲。你开始思考这一生究竟是为了什么。"
+    options:
+      - text: "无悔此生"
+        effects:
+          - {stat: sanity, delta: 50000}
+          - {stat: karma_virtue, delta: 80000}
+          - tag: life_acceptance
+      - text: "充满遗憾"
+        effects:
+          - {stat: sanity, delta: -30000}
+          - {stat: karma_anger, delta: 50000}
+          - tag: life_regret
+
+  # ==================== 死亡篇 ====================
+  - id: rw_death_natural
+    tags: [death, ending, elderly]
+    base_weight_ppm: 100000  # 10%
+    text: "生命的最后时刻，你躺在病床上，看着围在床边的亲人。一生的记忆如走马灯般闪过。"
+    options:
+      - text: "安详离去"
+        effects:
+          - {stat: health, delta: -100000}
+          - {stat: karma_virtue, delta: 100000}
+          - tag: peaceful_death
+          - trigger: "reincarnation"
+      - text: "心有不甘"
+        effects:
+          - {stat: health, delta: -100000}
+          - {stat: karma_anger, delta: 80000}
+          - tag: regretful_death
+          - trigger: "reincarnation"
+
+  - id: rw_death_accident
+    tags: [death, tragedy, all_ages]
+    base_weight_ppm: 30000  # 稀有
+    text: "意外来得太突然，你甚至来不及告别。意识逐渐模糊，你明白这一切都结束了。"
+    options:
+      - text: "最后一念"
+        effects:
+          - {stat: health, delta: -100000}
+          - tag: sudden_death
+          - trigger: "reincarnation"
+
+  # ==================== 觉醒篇 ====================
+  - id: rw_awakening_call
+    tags: [awakening, milestone, adult]
+    base_weight_ppm: 15000  # 稀有
+    text: "在一次偶然的机会，你接触到修仙的知识。内心深处的某种东西被唤醒了，你开始怀疑凡人生活是否就是全部。"
+    options:
+      - text: "踏上修仙之路"
+        effects:
+          - {stat: karma_virtue, delta: 100000}
+          - tag: cultivation_awakened
+          - trigger: "bardo_entry"
+      - text: "继续凡人生活"
+        effects:
+          - {stat: karma_ignorance, delta: 80000}
+
+  - id: rw_awakening_frustration
+    tags: [awakening, setback, adult]
+    base_weight_ppm: 40000
+    text: "无论你多么努力，总感觉被某种无形的力量束缚着。你开始思考这是否就是命运的安排。"
+    options:
+      - text: "抗争命运"
+        effects:
+          - {stat: sanity, delta: -10000}
+          - {stat: karma_anger, delta: 60000}
+          - {stat: karma_virtue, delta: 40000}
+          - tag: fate_resistance
+      - text: "接受命运"
+        effects:
+          - {stat: karma_ignorance, delta: 70000}
+          - tag: fate_acceptance
+
+  # ==================== 额外事件 ====================
+  - id: rw_extra_neighbor_dispute
+    tags: [social, setback, all_ages]
+    base_weight_ppm: 50000
+    text: "邻居因为一点小事和你发生争执，矛盾逐渐升级，影响了你的生活。"
+    options:
+      - text: "主动和解"
+        effects:
+          - {stat: karma_virtue, delta: 60000}
+          - {stat: sanity, delta: 10000}
+      - text: "据理力争"
+        effects:
+          - {stat: karma_anger, delta: 50000}
+          - {stat: sanity, delta: -5000}
+
+  - id: rw_extra_car_breakdown
+    tags: [finance, accident, adult]
+    base_weight_ppm: 40000
+    text: "车子在半路抛锚，维修费用让你肉痛不已。"
+    options:
+      - text: "送去修理"
+        effects:
+          - {stat: money, delta: -50000}
+          - {stat: karma_anger, delta: 30000}
+      - text: "暂时凑合"
+        effects:
+          - {stat: sanity, delta: -10000}
+          - {stat: money, delta: -10000}
+
+  - id: rw_extra_pet_loss
+    tags: [family, tragedy, all_ages]
+    base_weight_ppm: 30000
+    text: "陪伴你多年的宠物离开了。失去这位无声的朋友让你感到空虚。"
+    options:
+      - text: "好好安葬"
+        effects:
+          - {stat: karma_virtue, delta: 70000}
+          - {stat: sanity, delta: -20000}
+      - text: "再养一只"
+        effects:
+          - {stat: karma_ignorance, delta: 50000}
+          - {stat: money, delta: -30000}
+
+  - id: rw_extra_workplace_conflict
+    tags: [career, conflict, adult]
+    base_weight_ppm: 60000
+    text: "和同事的工作理念不同，导致合作出现严重分歧。"
+    options:
+      - text: "求同存异"
+        effects:
+          - {stat: karma_virtue, delta: 50000}
+          - {stat: sanity, delta: 5000}
+      - text: "坚持己见"
+        effects:
+          - {stat: karma_anger, delta: 60000}
+          - {stat: karma_pride, delta: 40000}
+
+  - id: rw_extra_home_repair
+    tags: [finance, setback, adult]
+    base_weight_ppm: 50000
+    text: "家里的水管突然爆裂，维修费用超出了预算。"
+    options:
+      - text: "自己动手"
+        effects:
+          - {stat: money, delta: -10000}
+          - {stat: time, delta: -15000}
+          - {stat: sanity, delta: -5000}
+      - text: "请人维修"
+        effects:
+          - {stat: money, delta: -40000}
+          - {stat: sanity, delta: 5000}
+
+  - id: rw_extra_phone_lost
+    tags: [finance, accident, all_ages]
+    base_weight_ppm: 40000
+    text: "你的手机丢了，里面保存着重要的照片和信息。"
+    options:
+      - text: "立即报警"
+        effects:
+          - {stat: sanity, delta: -10000}
+          - {stat: money, delta: -20000}
+      - text: "自认倒霉"
+        effects:
+          - {stat: sanity, delta: -30000}
+          - {stat: karma_ignorance, delta: 40000}
+
+  - id: rw_extra_traffic_jam
+    tags: [daily, setback, adult]
+    base_weight_ppm: 80000
+    text: "严重的交通堵塞让你迟到了重要会议，心情变得糟糕。"
+    options:
+      - text: "保持冷静"
+        effects:
+          - {stat: karma_virtue, delta: 40000}
+          - {stat: sanity, delta: -5000}
+      - text: "烦躁不已"
+        effects:
+          - {stat: karma_anger, delta: 60000}
+          - {stat: sanity, delta: -15000}
+
+# 总计: 32 个现实世界事件

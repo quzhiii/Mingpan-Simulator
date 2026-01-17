@@ -1,0 +1,540 @@
+# 修仙世界事件包 - Xianxia World Events
+# 平行修仙：轮回后的仙侠旅程
+# 包含：修炼、机缘、劫难、宗门、法宝、境界等主题
+
+version: "1.0"
+description: "Xianxia cultivation events for parallel world phase"
+
+events:
+  # ==================== 入门篇 ====================
+  - id: xx_entry_sect_recruit
+    tags: [entry, sect, mortal]
+    base_weight_ppm: 100000  # 10%
+    text: "青云宗正在招收外门弟子。测试现场人山人海，你看着那些仙风道骨的长老，心中燃起希望。"
+    options:
+      - text: "报名测试"
+        effects:
+          - {stat: karma_virtue, delta: 30000}
+          - {tag: join_sect, realm: outer_disciple}
+      - text: "犹豫观望"
+        effects:
+          - {stat: karma_ignorance, delta: 50000}
+
+  - id: xx_entry_master_teach
+    tags: [entry, teacher, mortal]
+    base_weight_ppm: 70000
+    text: "一位云游道士路过你的村庄，看出你有些根骨，愿意传授你基础功法。"
+    options:
+      - text: "拜师学艺"
+        effects:
+          - {stat: cultivation, delta: 50000}
+          - {stat: karma_virtue, delta: 60000}
+          - {tag: learn_basic_cultivation}
+      - text: "婉言谢绝"
+        effects:
+          - {stat: karma_ignorance, delta: 70000}
+
+  - id: xx_entry_secret_manual
+    tags: [entry, luck, fortune]
+    base_weight_ppm: 30000  # 稀有
+    text: "你在古玩市场淘到一本破旧的功法秘籍。虽然残缺不全，但似乎蕴含深奥的道理。"
+    options:
+      - text: "刻苦研习"
+        effects:
+          - {stat: cultivation, delta: 80000}
+          - {stat: health, delta: -20000}
+          - {tag: self_taught_cultivator}
+      - text: "谨慎观望"
+        effects:
+          - {stat: karma_virtue, delta: 40000}
+
+  # ==================== 修炼篇 ====================
+  - id: xx_cultivate_breakthrough_attempt
+    tags: [cultivate, breakthrough, all_realms]
+    base_weight_ppm: 90000
+    text: "你感觉到瓶颈松动，这是突破的好机会，但也伴随着走火入魔的风险。"
+    options:
+      - text: "谨慎突破"
+        effects:
+          - {stat: cultivation, delta: 30000}
+          - {tag: breakthrough_success, realm_next: true}
+      - text: "冒进突破"
+        effects:
+          - {stat: cultivation, delta: 60000}
+          - {stat: health, delta: -40000}
+          - {tag: breakthrough_risky}
+
+  - id: xx_cultivate_meditation
+    tags: [cultivate, daily, all_realms]
+    base_weight_ppm: 150000  # 15%
+    text: "夜深人静，你盘膝而坐，吸收天地灵气。修为缓慢而稳定地增长。"
+    options:
+      - text: "通宵修炼"
+        effects:
+          - {stat: cultivation, delta: 40000}
+          - {stat: health, delta: -10000}
+          - {stat: sanity, delta: -5000}
+      - text: "适度修炼"
+        effects:
+          - {stat: cultivation, delta: 20000}
+          - {stat: sanity, delta: 10000}
+
+  - id: xx_cultivate_devil_path
+    tags: [cultivate, danger, all_realms]
+    base_weight_ppm: 40000
+    text: "一部魔道功法出现在你面前，修炼它可以快速提升实力，但可能堕入魔道。"
+    options:
+      - text: "拒绝魔道"
+        effects:
+          - {stat: karma_virtue, delta: 80000}
+          - {tag: righteous_path}
+      - text: "修炼魔功"
+        effects:
+          - {stat: cultivation, delta: 100000}
+          - {stat: karma_anger, delta: 100000}
+          - {tag: devil_cultivator}
+
+  # ==================== 机缘篇 ====================
+  - id: xx_fortune_spirit_herb
+    tags: [fortune, item, all_realms]
+    base_weight_ppm: 120000  # 12%
+    text: "你在深山中发现一株千年灵草，散发着诱人的清香。这是炼制丹药的珍贵材料。"
+    options:
+      - text: "立刻采摘"
+        effects:
+          - {item: spirit_herb, qty: 1}
+          - {stat: cultivation, delta: 20000}
+      - text: "继续培育"
+        effects:
+          - {stat: karma_virtue, delta: 60000}
+          - {tag: herb_guardian}
+
+  - id: xx_fortune_cave_ruins
+    tags: [fortune, exploration, all_realms]
+    base_weight_ppm: 60000
+    text: "探索古洞时，你发现了一处上古修士的遗迹。石壁上刻着修炼心得，角落里散落着几件法宝。"
+    options:
+      - text: "细细研读"
+        effects:
+          - {stat: cultivation, delta: 80000}
+          - {stat: time, delta: -30000}
+          - {tag: ancient_knowledge}
+      - text: "搜寻法宝"
+        effects:
+          - {item: ancient_artifact, qty: 1}
+          - {stat: karma_greed, delta: 50000}
+
+  - id: xx_fortune_master_guidance
+    tags: [fortune, teacher, all_realms]
+    base_weight_ppm: 50000
+    text: "一位高阶修士看中你的资质，愿意指点你一二。这是千载难逢的机会。"
+    options:
+      - text: "虚心求教"
+        effects:
+          - {stat: cultivation, delta: 100000}
+          - {stat: karma_virtue, delta: 70000}
+          - {tag: master_guidance}
+      - text: "婉言谢绝"
+        effects:
+          - {stat: karma_ignorance, delta: 60000}
+
+  - id: xx_fortune_tribulation_lightning
+    tags: [fortune, danger, high_realm]
+    base_weight_ppm: 30000
+    text: "渡劫时，九天雷劫降临。这是飞升的必经之路，也是生死考验。"
+    options:
+      - text: "迎雷而立"
+        effects:
+          - {stat: cultivation, delta: 200000}
+          - {stat: health, delta: -80000}
+          - {tag: tribulation_survivor}
+      - text: "躲避雷劫"
+        effects:
+          - {stat: karma_ignorance, delta: 90000}
+          - {tag: tribulation_failed}
+
+  # ==================== 宗门篇 ====================
+  - id: xx_sect_competition
+    tags: [sect, conflict, disciple]
+    base_weight_ppm: 80000
+    text: "宗门大比即将开始，这是展示实力、争取资源的好机会。"
+    options:
+      - text: "参加比试"
+        effects:
+          - {stat: cultivation, delta: 50000}
+          - {stat: karma_anger, delta: 30000}
+          - {tag: sect_competitor}
+      - text: "放弃竞争"
+        effects:
+          - {stat: karma_virtue, delta: 50000}
+          - {stat: karma_ignorance, delta: 40000}
+
+  - id: xx_sect_mission
+    tags: [sect, task, disciple]
+    base_weight_ppm: 100000  # 10%
+    text: "宗门发布任务，斩妖除魔、寻找灵草、护送商队...选择很多，赏赐丰厚。"
+    options:
+      - text: "接受任务"
+        effects:
+          - {stat: cultivation, delta: 40000}
+          - {stat: money, delta: 100000}
+          - {stat: health, delta: -20000}
+      - text: "闭关修炼"
+        effects:
+          - {stat: cultivation, delta: 60000}
+          - {stat: karma_ignorance, delta: 30000}
+
+  - id: xx_sect_betrayal
+    tags: [sect, conflict, disciple]
+    base_weight_ppm: 40000
+    text: "宗门内部出现分歧，有人勾结外敌。你被卷入这场纷争中。"
+    options:
+      - text: "忠于宗门"
+        effects:
+          - {stat: karma_virtue, delta: 90000}
+          - {stat: karma_anger, delta: 40000}
+          - {tag: loyal_disciple}
+      - text: "明哲保身"
+        effects:
+          - {stat: karma_ignorance, delta: 60000}
+
+  # ==================== 法宝篇 ====================
+  - id: xx_treasure_refine
+    tags: [treasure, craft, all_realms]
+    base_weight_ppm: 70000
+    text: "你收集了足够的材料，可以尝试炼制一件法宝。"
+    options:
+      - text: "精心炼制"
+        effects:
+          - {item: refined_treasure, qty: 1}
+          - {stat: cultivation, delta: 30000}
+          - {stat: time, delta: -20000}
+      - text: "匆忙炼制"
+        effects:
+          - {item: flawed_treasure, qty: 1}
+          - {stat: cultivation, delta: 10000}
+
+  - id: xx_treasure_found
+    tags: [treasure, luck, all_realms]
+    base_weight_ppm: 50000
+    text: "你在古战场捡到一把残破的古剑，虽已锈迹斑斑，但仍隐隐透出剑气。"
+    options:
+      - text: "尝试修复"
+        effects:
+          - {item: ancient_sword, qty: 1}
+          - {stat: cultivation, delta: 20000}
+          - {tag: sword_owner}
+      - text: "出售换钱"
+        effects:
+          - {stat: money, delta: 300000}
+          - {stat: karma_greed, delta: 60000}
+
+  - id: xx_treasure_spirit_beast
+    tags: [treasure, companion, all_realms]
+    base_weight_ppm: 40000
+    text: "一只受伤的灵兽出现在你面前。它眼神哀求，似乎在寻求帮助。"
+    options:
+      - text: "救治灵兽"
+        effects:
+          - {companion: spirit_beast}
+          - {stat: karma_virtue, delta: 80000}
+          - {tag: beast_master}
+      - text: "捕捉炼化"
+        effects:
+          - {item: beast_core, qty: 1}
+          - {stat: karma_anger, delta: 70000}
+          - {tag: ruthless_cultivator}
+
+  # ==================== 劫难篇 ====================
+  - id: xx_tribulation_heart_demon
+    tags: [tribulation, mental, breakthrough]
+    base_weight_ppm: 80000
+    text: "心魔来袭！你内心深处最恐惧的事物化为人形，向你发起攻击。"
+    options:
+      - text: "直面心魔"
+        effects:
+          - {stat: cultivation, delta: 70000}
+          - {stat: sanity, delta: -20000}
+          - {tag: heart_demon_conquered}
+      - text: "逃避对抗"
+        effects:
+          - {stat: cultivation, delta: -50000}
+          - {stat: sanity, delta: -40000}
+          - {tag: heart_demon_bound}
+
+  - id: xx_tribulation_enemy_attack
+    tags: [tribulation, combat, all_realms]
+    base_weight_ppm: 60000
+    text: "仇家找上门来，一场生死决战不可避免。"
+    options:
+      - text: "奋力迎战"
+        effects:
+          - {stat: cultivation, delta: 40000}
+          - {stat: health, delta: -50000}
+          - {tag: battle_hardened}
+      - text: "逃命保身"
+        effects:
+          - {stat: karma_ignorance, delta: 70000}
+          - {tag: fugitive}
+
+  - id: xx_tribulation_poison
+    tags: [tribulation, danger, all_realms]
+    base_weight_ppm: 50000
+    text: "你中了剧毒，灵力运转变得困难，必须尽快找到解药。"
+    options:
+      - text: "寻找解药"
+        effects:
+          - {stat: health, delta: -40000}
+          - {stat: time, delta: -30000}
+          - {tag: poison_survivor}
+      - text: "逼毒疗伤"
+        effects:
+          - {stat: cultivation, delta: -60000}
+          - {stat: health, delta: -30000}
+
+  # ==================== 境界篇 ====================
+  - id: xx_realm_qi_condensation
+    tags: [realm, breakthrough, early]
+    base_weight_ppm: 70000
+    text: "你的修为达到练气期巅峰，可以尝试突破到筑基期了。"
+    options:
+      - text: "尝试突破"
+        effects:
+          - {tag: breakthrough_zhuji, realm: zhuji}
+          - {stat: cultivation, delta: 100000}
+      - text: "稳固修为"
+        effects:
+          - {stat: cultivation, delta: 30000}
+          - {stat: karma_virtue, delta: 40000}
+
+  - id: xx_realm_core_formation
+    tags: [realm, breakthrough, middle]
+    base_weight_ppm: 60000
+    text: "筑基期圆满，金丹在望。这是修仙路上的重要里程碑。"
+    options:
+      - text: "凝结金丹"
+        effects:
+          - {tag: breakthrough_jindan, realm: jindan}
+          - {stat: cultivation, delta: 200000}
+          - {stat: karma_virtue, delta: 50000}
+      - text: "继续积累"
+        effects:
+          - {stat: cultivation, delta: 50000}
+
+  - id: xx_realm_nascent_soul
+    tags: [realm, breakthrough, late]
+    base_weight_ppm: 40000
+    text: "元婴期，这是化神之前的最后境界。突破后即可拥有更长的寿命。"
+    options:
+      - text: "成就元婴"
+        effects:
+          - {tag: breakthrough_yuanying, realm: yuanying}
+          - {stat: cultivation, delta: 500000}
+      - text: "暂缓突破"
+        effects:
+          - {stat: cultivation, delta: 100000}
+          - {stat: karma_virtue, delta: 60000}
+
+  # ==================== 飞升篇 ====================
+  - id: xx_ascension_preparation
+    tags: [ascension, late_game, immortal]
+    base_weight_ppm: 30000
+    text: "你感觉到飞升的时机即将到来。天劫之后，便是仙界。"
+    options:
+      - text: "准备渡劫"
+        effects:
+          - {tag: ascension_ready}
+          - {stat: karma_virtue, delta: 100000}
+      - text: "留恋人间"
+        effects:
+          - {stat: karma_greed, delta: 80000}
+          - {tag: mortal_attachment}
+
+  - id: xx_ascension_success
+    tags: [ascension, ending, immortal]
+    base_weight_ppm: 15000  # 稀有结局
+    text: "九天雷劫散去，你感到身体发生质变。仙门已开，你踏上了飞升之路。"
+    options:
+      - text: "飞升仙界"
+        effects:
+          - {tag: ascension_success}
+          - {stat: karma_virtue, delta: 200000}
+          - {ending: immortal_ascension}
+      - text: "留在凡间"
+        effects:
+          - {stat: karma_greed, delta: 100000}
+          - {ending: earthly_immortal}
+
+  # ==================== 道德篇 ====================
+  - id: xx_moral_save_mortal
+    tags: [moral, virtue, all_realms]
+    base_weight_ppm: 80000
+    text: "一群凡人被妖兽围困，以你的修为可以轻易救下他们，但会暴露身份。"
+    options:
+      - text: "出手相救"
+        effects:
+          - {stat: karma_virtue, delta: 100000}
+          - {tag: righteous_hero}
+      - text: "袖手旁观"
+        effects:
+          - {stat: karma_ignorance, delta: 70000}
+
+  - id: xx_moral_spirit_stone
+    tags: [moral, greed, all_realms]
+    base_weight_ppm: 60000
+    text: "你发现一处灵石矿脉，这是巨大的财富，但开采会破坏当地的风水。"
+    options:
+      - text: "保护矿脉"
+        effects:
+          - {stat: karma_virtue, delta: 90000}
+          - {tag: nature_guardian}
+      - text: "开采灵石"
+        effects:
+          - {stat: money, delta: 1000000}
+          - {stat: karma_greed, delta: 80000}
+
+  - id: xx_moral_revenge
+    tags: [moral, anger, all_realms]
+    base_weight_ppm: 50000
+    text: "杀害你师门的仇人出现了，这是报仇雪恨的机会，但可能引发更大的纷争。"
+    options:
+      - text: "手刃仇人"
+        effects:
+          - {stat: karma_anger, delta: 100000}
+          - {stat: karma_virtue, delta: -30000}
+          - {tag: vengeance_taken}
+      - text: "放下仇恨"
+        effects:
+          - {stat: karma_virtue, delta: 100000}
+          - {tag: forgive_enemy}
+
+  # ==================== 悟道篇 ====================
+  - id: xx_enlightenment_nature
+    tags: [enlightenment, wisdom, high_realm]
+    base_weight_ppm: 40000
+    text: "观山水悟道，你突然理解了天地运行的一部分奥秘。"
+    options:
+      - text: "深入参悟"
+        effects:
+          - {stat: cultivation, delta: 150000}
+          - {stat: karma_virtue, delta: 80000}
+          - {tag: enlightenment_nature}
+      - text: "记录心得"
+        effects:
+          - {stat: cultivation, delta: 50000}
+          - {tag: leave_legacy}
+
+  - id: xx_enlightenment_dao
+    tags: [enlightenment, ending, immortal]
+    base_weight_ppm: 20000  # 稀有
+    text: "你感受到了'道'的存在。这不再是简单的修炼，而是对宇宙本质的领悟。"
+    options:
+      - text: "追求大道"
+        effects:
+          - {tag: dao_heart_awakened}
+          - {stat: cultivation, delta: 300000}
+          - {ending: dao_achievement}
+      - text: "止步于此"
+        effects:
+          - {stat: karma_ignorance, delta: 60000}
+          - {ending: ordinary_immortal}
+
+  # ==================== 额外事件 ====================
+  - id: xx_extra_spirit_garden
+    tags: [fortune, daily, all_realms]
+    base_weight_ppm: 70000
+    text: "你在山中发现一处灵气充沛的宝地，适合种植灵草。"
+    options:
+      - text: "开辟药园"
+        effects:
+          - {item: spirit_garden, qty: 1}
+          - {stat: cultivation, delta: 20000}
+          - {tag: gardener}
+      - text: "记录位置"
+        effects:
+          - {stat: karma_virtue, delta: 30000}
+
+  - id: xx_extra_fellow_disciple
+    tags: [sect, social, disciple]
+    base_weight_ppm: 60000
+    text: "一位同门师弟师妹遇到修炼瓶颈，向你求助。"
+    options:
+      - text: "悉心指点"
+        effects:
+          - {stat: karma_virtue, delta: 70000}
+          - {stat: cultivation, delta: 10000}
+          - {tag: mentor}
+      - text: "婉言谢绝"
+        effects:
+          - {stat: karma_ignorance, delta: 50000}
+
+  - id: xx_extra_market_visit
+    tags: [social, daily, all_realms]
+    base_weight_ppm: 90000
+    text: "修仙坊市热闹非凡，各种珍稀材料、法宝琳琅满目。"
+    options:
+      - text: "淘宝购物"
+        effects:
+          - {stat: money, delta: -150000}
+          - {item: random_material, qty: 1}
+      - text: "仅作参观"
+        effects:
+          - {stat: karma_greed, delta: 40000}
+
+  - id: xx_extra_mission_fail
+    tags: [sect, setback, disciple]
+    base_weight_ppm: 50000
+    text: "宗门任务失败，你受到责罚，但也积累了经验。"
+    options:
+      - text: "承担责任"
+        effects:
+          - {stat: karma_virtue, delta: 60000}
+          - {stat: cultivation, delta: -20000}
+      - text: "推卸责任"
+        effects:
+          - {stat: karma_ignorance, delta: 70000}
+
+  - id: xx_extra_rival_appears
+    tags: [conflict, rival, all_realms]
+    base_weight_ppm: 60000
+    text: "一位修为相当的天才出现，成为了你前进道路上的竞争对手。"
+    options:
+      - text: "公平竞争"
+        effects:
+          - {stat: karma_virtue, delta: 50000}
+          - {stat: karma_anger, delta: 30000}
+          - {tag: has_rival}
+      - text: "暗中算计"
+        effects:
+          - {stat: karma_anger, delta: 80000}
+          - {tag: ruthless}
+
+  - id: xx_extra_tech_refine_fail
+    tags: [treasure, setback, all_realms]
+    base_weight_ppm: 50000
+    text: "炼制法宝失败，材料付之一炬。"
+    options:
+      - text: "吸取教训"
+        effects:
+          - {stat: karma_virtue, delta: 40000}
+          - {stat: cultivation, delta: 10000}
+      - text: "恼羞成怒"
+        effects:
+          - {stat: karma_anger, delta: 60000}
+          - {stat: sanity, delta: -10000}
+
+  - id: xx_extra_meditation_disturbance
+    tags: [cultivate, setback, all_realms]
+    base_weight_ppm: 70000
+    text: "打坐修炼时受到外界干扰，走火入魔的风险增加。"
+    options:
+      - text: "屏息凝神"
+        effects:
+          - {stat: cultivation, delta: 30000}
+          - {stat: sanity, delta: -5000}
+      - text: "暂停修炼"
+        effects:
+          - {stat: karma_virtue, delta: 30000}
+          - {stat: cultivation, delta: 10000}
+
+# 总计: 36 个修仙世界事件
