@@ -1,36 +1,45 @@
 import type { GameState } from '../api/client'
+import type { Language } from '../i18n/translations'
 
 interface EndingPageProps {
   state: GameState
   stateHash: string
   onNewGame: () => void
+  lang: Language
+  t: (key: string) => string
 }
 
-function EndingPage({ state, stateHash, onNewGame }: EndingPageProps) {
+function EndingPage({ state, stateHash, onNewGame, lang, t }: EndingPageProps) {
   const player = state.player
 
   // Determine ending based on stats
   const getEnding = () => {
     if (player.hp <= 0) {
       return {
-        title: '道消身殒',
-        subtitle: 'Your cultivation journey has ended',
-        description: '你在修仙途中不幸陨落，但因果循环，或许来世还能再续前缘。',
+        title: lang === 'zh' ? '道消身殒' : 'Perished',
+        subtitle: lang === 'zh' ? 'Your cultivation journey has ended' : '修仙途中不幸陨落',
+        description: lang === 'zh'
+          ? '你在修仙途中不幸陨落，但因果循环，或许来世还能再续前缘。'
+          : 'You perished on your cultivation journey, but the cycle of karma continues...',
         color: '#ef4444',
       }
     }
     if (player.realm === 'immortal') {
       return {
-        title: '飞升成仙',
-        subtitle: 'Ascension achieved!',
-        description: '你历经磨难，终成正果，飞升仙界，得享长生。',
+        title: lang === 'zh' ? '飞升成仙' : 'Ascension',
+        subtitle: lang === 'zh' ? 'Ascension achieved!' : '终成正果',
+        description: lang === 'zh'
+          ? '你历经磨难，终成正果，飞升仙界，得享长生。'
+          : 'After countless trials, you have achieved ascension and eternal life.',
         color: '#22c55e',
       }
     }
     return {
-      title: '凡尘一梦',
-      subtitle: 'A mortal journey concludes',
-      description: '你的修仙之路暂告一段落。虽然未成正果，但这一世的经历已是宝贵的财富。',
+      title: lang === 'zh' ? '凡尘一梦' : 'A Mortal Dream',
+      subtitle: lang === 'zh' ? 'A mortal journey concludes' : '凡尘旅途暂告一段落',
+      description: lang === 'zh'
+        ? '你的修仙之路暂告一段落。虽然未成正果，但这一世的经历已是宝贵的财富。'
+        : 'Your cultivation journey has paused. Though you did not achieve immortality, this life\'s experiences are a precious treasure.',
       color: '#c9a227',
     }
   }
@@ -69,7 +78,7 @@ function EndingPage({ state, stateHash, onNewGame }: EndingPageProps) {
           color: ending.color,
           boxShadow: `0 0 30px ${ending.color}40`,
         }}>
-          終
+          {lang === 'zh' ? '終' : 'END'}
         </div>
 
         <h1 style={{
@@ -101,15 +110,17 @@ function EndingPage({ state, stateHash, onNewGame }: EndingPageProps) {
           marginBottom: '32px',
           textAlign: 'left',
         }}>
-          <h3 style={{ marginBottom: '12px', fontSize: '1rem' }}>本世成就</h3>
+          <h3 style={{ marginBottom: '12px', fontSize: '1rem' }}>
+            {lang === 'zh' ? '本世成就' : 'This Life\'s Achievements'}
+          </h3>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', fontSize: '0.9rem' }}>
-            <span className="text-muted">境界:</span>
+            <span className="text-muted">{t('common.realm')}:</span>
             <span>{player.realm}</span>
-            <span className="text-muted">回合:</span>
+            <span className="text-muted">{t('common.turn')}:</span>
             <span>{state.turn_count}</span>
-            <span className="text-muted">位置:</span>
+            <span className="text-muted">{t('common.location')}:</span>
             <span>{player.location}</span>
-            <span className="text-muted">种子:</span>
+            <span className="text-muted">Seed:</span>
             <span>{state.world_seed}</span>
           </div>
         </div>
@@ -125,7 +136,7 @@ function EndingPage({ state, stateHash, onNewGame }: EndingPageProps) {
           onClick={onNewGame}
           style={{ padding: '16px 32px', fontSize: '1.1rem' }}
         >
-          开启新轮回
+          {lang === 'zh' ? '开启新轮回' : 'Start New Life'}
         </button>
       </div>
     </div>

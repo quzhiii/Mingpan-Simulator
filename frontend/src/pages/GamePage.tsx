@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import type { GameState } from '../api/client'
+import type { Language } from '../i18n/translations'
 
 interface GamePageProps {
   state: GameState
@@ -13,6 +14,9 @@ interface GamePageProps {
   onNewGame: () => void
   previousState?: GameState | null
   recentNewEvents?: Record<string, unknown>[]
+  lang: Language
+  t: (key: string) => string
+  changeLanguage: (lang: Language) => void
 }
 
 function GamePage({
@@ -27,6 +31,9 @@ function GamePage({
   onNewGame,
   previousState,
   recentNewEvents = [],
+  lang,
+  t,
+  changeLanguage,
 }: GamePageProps) {
   const [showLog, setShowLog] = useState(false)
   const [showTurnResult, setShowTurnResult] = useState(false)
@@ -66,18 +73,33 @@ function GamePage({
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
           <h1 style={{ fontSize: '1.2rem', margin: 0 }}>
-            <span className="text-accent">修仙</span> 模拟器
+            <span className="text-accent">{t('common.app_title')}</span>
           </h1>
           <div style={{ display: 'flex', gap: '16px', fontSize: '0.9rem' }}>
-            <span className="text-muted">回合: {turn}</span>
-            <span className="text-muted">境界: {player.realm}</span>
+            <span className="text-muted">{t('common.turn')}: {turn}</span>
+            <span className="text-muted">{t('common.realm')}: {player.realm}</span>
           </div>
         </div>
-        <div style={{ display: 'flex', gap: '8px' }}>
-          <button className="btn" onClick={() => onSave('save_1')}>保存</button>
-          <button className="btn" onClick={() => onLoad('save_1')}>加载</button>
-          <button className="btn" onClick={onReplayVerify}>回放校验</button>
-          <button className="btn btn-danger" onClick={onNewGame}>重开</button>
+        <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+          {/* Language Toggle */}
+          <button
+            onClick={() => changeLanguage(lang === 'zh' ? 'en' : 'zh')}
+            style={{
+              padding: '6px 12px',
+              background: 'rgba(201, 162, 39, 0.1)',
+              border: '1px solid #c9a227',
+              borderRadius: '4px',
+              color: '#c9a227',
+              cursor: 'pointer',
+              fontSize: '0.85rem',
+            }}
+          >
+            {lang === 'zh' ? 'EN' : '中文'}
+          </button>
+          <button className="btn" onClick={() => onSave('save_1')}>{t('common.save')}</button>
+          <button className="btn" onClick={() => onLoad('save_1')}>{t('common.load')}</button>
+          <button className="btn" onClick={onReplayVerify}>{lang === 'zh' ? '回放校验' : 'Replay'}</button>
+          <button className="btn btn-danger" onClick={onNewGame}>{t('common.new_game')}</button>
         </div>
       </header>
 
@@ -86,13 +108,13 @@ function GamePage({
         {/* Left: Event Area */}
         <main style={{ flex: 1, padding: '24px', overflowY: 'auto' }}>
           <div className="card" style={{ marginBottom: '24px' }}>
-            <h2 style={{ marginBottom: '16px', color: '#c9a227' }}>当前情况</h2>
+            <h2 style={{ marginBottom: '16px', color: '#c9a227' }}>{t('game.current_situation')}</h2>
             <p style={{ marginBottom: '16px' }}>
-              你位于 <strong className="text-accent">{player.location}</strong>，
-              当前境界 <strong className="text-accent">{player.realm}</strong>。
+              {lang === 'zh' ? '你位于' : 'You are at'} <strong className="text-accent">{player.location}</strong>，
+              {lang === 'zh' ? '当前境界' : 'Current realm'} <strong className="text-accent">{player.realm}</strong>。
             </p>
             <p className="text-muted text-small">
-              StateHash: {stateHash.slice(0, 16)}...
+              {t('game.state_hash')}: {stateHash.slice(0, 16)}...
             </p>
           </div>
 
@@ -104,7 +126,7 @@ function GamePage({
               background: 'linear-gradient(135deg, #0a2a0a 0%, #0a0a0a 100%)',
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-                <h3 style={{ margin: 0, color: '#22c55e' }}>回合结果</h3>
+                <h3 style={{ margin: 0, color: '#22c55e' }}>{t('game.turn_result')}</h3>
                 <button
                   onClick={() => setShowTurnResult(false)}
                   style={{
@@ -117,14 +139,14 @@ function GamePage({
                     fontSize: '12px',
                   }}
                 >
-                  关闭
+                  {t('common.close')}
                 </button>
               </div>
 
               {/* Stat Changes */}
               {previousState && (
                 <div style={{ marginBottom: '16px', padding: '12px', background: 'rgba(0,0,0,0.3)', borderRadius: '4px' }}>
-                  <div style={{ fontSize: '12px', fontWeight: 600, marginBottom: '8px', color: '#888' }}>属性变化</div>
+                  <div style={{ fontSize: '12px', fontWeight: 600, marginBottom: '8px', color: '#888' }}>{t('game.stat_changes')}</div>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: '8px' }}>
                     {/* HP Change */}
                     {previousState.player.hp !== state.player.hp && (
@@ -169,7 +191,7 @@ function GamePage({
               {/* Recent Events */}
               <div>
                 <div style={{ fontSize: '12px', fontWeight: 600, marginBottom: '8px', color: '#888' }}>
-                  最近事件 (最近{Math.min(recentNewEvents.length, 3)}条)
+                  {t('game.recent_events')} ({t('game.events_count')} {Math.min(recentNewEvents.length, 3)})
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   {recentNewEvents.slice(-3).reverse().map((event, idx) => (
@@ -188,7 +210,7 @@ function GamePage({
                           {String(event.event_type || event.type || 'unknown')}
                         </span>
                         <span className="text-muted" style={{ fontSize: '11px' }}>
-                          回合 {(event.turn as number | undefined) ?? '?'}
+                          {t('common.turn')} {(event.turn as number | undefined) ?? '?'}
                         </span>
                       </div>
                       {event.description ? (
@@ -205,7 +227,7 @@ function GamePage({
 
           {/* Action Options */}
           <div className="card">
-            <h3 style={{ marginBottom: '16px' }}>选择行动</h3>
+            <h3 style={{ marginBottom: '16px' }}>{t('game.select_action')}</h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <button
                 className="btn btn-primary"

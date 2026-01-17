@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { api, type GameState, type ApiError } from './api/client'
+import { useTranslation } from './i18n/translations'
 import LandingPage from './pages/LandingPage'
 import GamePage from './pages/GamePage'
 import EndingPage from './pages/EndingPage'
@@ -17,6 +18,7 @@ function App() {
   const [apiError, setApiError] = useState<ApiError | null>(null)
   const [recentNewEvents, setRecentNewEvents] = useState<Record<string, unknown>[]>([])
   const [previousState, setPreviousState] = useState<GameState | null>(null)
+  const { lang, t, changeLanguage } = useTranslation()
 
   const handleNewGame = async (gameSeed: number = seed) => {
     setApiError(null)
@@ -111,7 +113,7 @@ function App() {
           boxShadow: '0 4px 6px rgba(0,0,0,0.3)',
         }}>
           <div>
-            <strong>API Error:</strong> {apiError.message}
+            <strong>{t('api.error')}:</strong> {apiError.message}
           </div>
           <button
             onClick={() => setApiError(null)}
@@ -124,7 +126,7 @@ function App() {
               borderRadius: '4px',
             }}
           >
-            Dismiss
+            {t('common.close')}
           </button>
         </div>
       )}
@@ -133,6 +135,9 @@ function App() {
         <LandingPage
           onNewGame={handleNewGame}
           onLoadGame={handleLoad}
+          lang={lang}
+          t={t}
+          changeLanguage={changeLanguage}
         />
       )}
 
@@ -149,6 +154,9 @@ function App() {
           onNewGame={handleNewGame}
           previousState={previousState}
           recentNewEvents={recentNewEvents}
+          lang={lang}
+          t={t}
+          changeLanguage={changeLanguage}
         />
       )}
 
@@ -157,6 +165,8 @@ function App() {
           state={gameState}
           stateHash={stateHash}
           onNewGame={handleNewGame}
+          lang={lang}
+          t={t}
         />
       )}
     </div>
