@@ -4,7 +4,7 @@
  * Handles all communication with the FastAPI backend.
  */
 
-const API_BASE = '/api';
+const API_BASE = import.meta.env.VITE_API_BASE || '/api';
 
 export interface GameState {
   world_seed: number;
