@@ -206,3 +206,19 @@ def create_heal_event(
         heal_type=heal_type,
     )
     return create_event(EventType.HEAL, payload, turn=turn, timestamp=timestamp)
+
+
+def create_meditation_complete_event(
+    entity_id: str,
+    duration_ticks: int = 1,
+    essence_gained: int = 5000,
+    turn: Optional[int] = None,
+    timestamp: Optional[str] = None,
+) -> GameEvent:
+    """创建打坐完成事件"""
+    payload = MeditationCompletePayload(
+        entity_id=entity_id,
+        duration_ticks=duration_ticks,
+        essence_gained=essence_gained,
+    )
+    return create_event(EventType.MEDITATION_COMPLETE, payload, turn=turn, timestamp=timestamp)

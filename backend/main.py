@@ -32,6 +32,7 @@ from xianxia.engine.events.models import (
     create_item_acquired_event,
     create_heal_event,
     create_item_consumed_event,
+    create_meditation_complete_event,
 )
 from xianxia.cli.paths import get_saves_dir, get_data_dir
 
@@ -262,6 +263,19 @@ async def step(request: StepRequest) -> StepResponse:
         item_id = request.params.get("item_id", "herb")
         quantity = request.params.get("quantity", 1)
         new_event = create_item_acquired_event("player", item_id, quantity, "loot", turn=turn)
+    elif request.action == "rest":
+        # Generate meditation complete event (essence_gained: 5000 = +5 essence)
+        essence_gained = request.params.get("essence_gained", 5000)
+        duration = request.params.get("duration", 1)
+        new_event = create_meditation_complete_event(
+            "player",
+            duration_ticks=duration,
+            essence_gained=essence_gained,
+            turn=turn
+        )
+    elif request.action == "end_turn":
+        # Generate turn end event
+        new_event = create_turn_end_event(turn)
     else:
         # Default: turn end event
         new_event = create_turn_end_event(turn)

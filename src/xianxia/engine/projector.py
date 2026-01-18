@@ -16,6 +16,8 @@ from .events.payloads import (
     MetaphysicsEffectAppliedPayload,
     ChoiceEventTriggeredPayload,
     ChoiceMadePayload,
+    TurnEndPayload,
+    MeditationCompletePayload,
 )
 
 
@@ -56,8 +58,12 @@ def apply_event(state: WorldState, event: GameEvent) -> Tuple[WorldState, List[G
         return _apply_choice_event_triggered(state, payload)
     elif event_type == EventType.CHOICE_MADE:
         return _apply_choice_made(state, payload, event)
+    elif event_type == EventType.TURN_END:
+        return _apply_turn_end(state, payload)
+    elif event_type == EventType.MEDITATION_COMPLETE:
+        return _apply_meditation_complete(state, payload)
     else:
-        # 其他事件类型不修改状态（如 TURN_END, GAME_START 等）
+        # 其他事件类型不修改状态（如 GAME_START 等）
         return state, []
 
 
@@ -402,3 +408,49 @@ def _apply_choice_made(state: WorldState, payload: ChoiceMadePayload, original_e
                 current_state = _update_entity(current_state, payload.entity_id, new_entity)
 
     return current_state, emitted_events
+
+
+def _apply_turn_end(state: WorldState, payload: TurnEndPayload) -> Tuple[WorldState, List[GameEvent]]:
+    """处理回合结束 - 增加回合计数并推进时间"""
+    # 创建新状态数据
+    state_data = state.model_dump(mode="json", exclude_none=True)
+
+    # 增加回合计数
+    state_data["turn_count"] = state.turn_count + 1
+
+    # 推进时间（每回合 +1 小时，溢出进位）
+    clock_data = state_data["clock"].copy()
+    clock_data["hour"] = clock_data["hour"] + 1
+
+    # 处理时间溢出进位
+    if clock_data["hour"] >= 24:
+        clock_data["hour"] = 0
+        clock_data["day"] = clock_data["day"] + 1
+
+        if clock_data["day"] > 30:  # 简化：每月30天
+            clock_data["day"] = 1
+            clock_data["month"] = clock_data["month"] + 1
+
+            if clock_data["month"] > 12:
+                clock_data["month"] = 1
+                clock_data["year"] = clock_data["year"] + 1
+
+    state_data["clock"] = clock_data
+
+    return WorldState(**state_data), []
+
+
+def _apply_meditation_complete(state: WorldState, payload: MeditationCompletePayload) -> Tuple[WorldState, List[GameEvent]]:
+    """处理打坐完成 - 增加精气"""
+    entity = _get_entity(state, payload.entity_id)
+    new_entity_data = entity.model_dump(mode="json", exclude_none=True)
+
+    # 增加精气（不超过最大值）
+    current_essence = new_entity_data.get("essence", 0)
+    max_essence = new_entity_data.get("max_essence", 50000)
+    new_essence = min(max_essence, current_essence + payload.essence_gained)
+    new_entity_data["essence"] = new_essence
+
+    new_entity = EntityState(**new_entity_data)
+    new_state = _update_entity(state, payload.entity_id, new_entity)
+    return new_state, []
