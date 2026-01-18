@@ -33,7 +33,14 @@ from xianxia.engine.events.models import (
     create_heal_event,
     create_item_consumed_event,
     create_meditation_complete_event,
+    create_event,
 )
+from xianxia.engine.events.event_types import EventType
+from xianxia.engine.events.payloads import (
+    MetaphysicsProfileCreatedPayload,
+    MetaphysicsEffectAppliedPayload,
+)
+from xianxia.metaphysics.bazi_engine import BaZiEngine
 from xianxia.cli.paths import get_saves_dir, get_data_dir
 
 # ============================================================================
@@ -50,6 +57,7 @@ class NewGameRequest(BaseModel):
     )
     city: Optional[str] = Field(default="Beijing", description="Birth city")
     timezone: Optional[str] = Field(default="Asia/Shanghai", description="Timezone")
+    occupation: Optional[str] = Field(default="Freelancer", description="Occupation")
 
 
 class StepRequest(BaseModel):
@@ -204,17 +212,89 @@ async def new_game(request: NewGameRequest) -> StateResponse:
     Create a new game session.
 
     Initializes a new game state with the given seed and birth information.
-    Returns the initial state and a game_start event.
+    Generates Bazi (Four Pillars) profile and applies metaphysics effects.
+    Returns the initial state and event log.
     """
     # Create initial state
     initial_state = create_initial_state(request.seed)
 
-    # Create game start event
-    game_start_event = create_game_start_event(request.seed)
+    # Initialize Bazi engine
+    bazi_engine = BaZiEngine()
 
-    # Process event
+    # Calculate Bazi profile from birth datetime
+    bazi_result = bazi_engine.calculate(request.birth_datetime)
+
+    # Generate innate stats based on Bazi
+    # Map five elements to innate stats (using ppm units)
+    innate_stats = {}
+    element_stat_map = {
+        "wood": "constitution",    # 体质
+        "fire": "spirituality",    # 灵性
+        "earth": "stability",      # 稳重
+        "metal": "willpower",      # 意志
+        "water": "wisdom",         # 智慧
+    }
+
+    for elem, ppm in bazi_result["element_vector_ppm"].items():
+        stat_name = element_stat_map[elem]
+        # Scale ppm to innate stat range (base 1,000,000 +/- element strength)
+        innate_stats[stat_name] = 1000000 + (ppm - 200000)  # Center around 1M
+
+    # Add special stats based on day master and strength
+    innate_stats["bazi_potential"] = bazi_result["dm_strength_ppm"]
+
+    # Generate constraints based on Bazi
+    constraints = []
+    day_master = bazi_result["day_master"]
+    favored = bazi_result.get("favored_elements", [])
+
+    # Add favored element constraints
+    for elem in favored:
+        constraints.append(f"favored_{elem}")
+
+    # Add occupation-based constraints
+    if request.occupation:
+        constraints.append(f"occupation_{request.occupation.lower().replace(' ', '_')}")
+
+    # Create event queue
     queue = EventQueue()
+
+    # 1. Game start event
+    game_start_event = create_game_start_event(request.seed)
     queue.enqueue(game_start_event)
+
+    # 2. Metaphysics profile created event
+    profile_payload = MetaphysicsProfileCreatedPayload(
+        kind="METAPHYSICS_PROFILE_CREATED",
+        profile_id=f"bazi_{request.seed}",
+        birth_datetime=request.birth_datetime,
+        timezone=request.timezone or "Asia/Shanghai",
+        city=request.city,
+        true_solar_time_iso=request.birth_datetime,
+        bazi_data=bazi_result,
+    )
+    profile_event = create_event(
+        EventType.METAPHYSICS_PROFILE_CREATED,
+        profile_payload,
+        turn=0
+    )
+    queue.enqueue(profile_event)
+
+    # 3. Metaphysics effect applied event
+    effect_payload = MetaphysicsEffectAppliedPayload(
+        kind="METAPHYSICS_EFFECT_APPLIED",
+        target_entity_id="player",
+        innate_stats=innate_stats,
+        constraints=constraints,
+    )
+    effect_event = create_event(
+        EventType.METAPHYSICS_EFFECT_APPLIED,
+        effect_payload,
+        turn=0
+    )
+    queue.enqueue(effect_event)
+
+    # Process all events
     final_state, event_log = queue.process(initial_state)
 
     # Convert to response
@@ -232,7 +312,7 @@ async def new_game(request: NewGameRequest) -> StateResponse:
         state=state_dict,
         state_hash=state_hash,
         turn=0,
-        available_actions=["move", "loot", "rest", "choice"]
+        available_actions=["move", "loot", "rest", "choice", "end_turn"]
     )
 
 
