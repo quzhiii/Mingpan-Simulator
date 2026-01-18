@@ -101,10 +101,22 @@ class ApiClient {
     return { data: await response.json() };
   }
 
-  async newGame(seed: number = 12345): Promise<ApiResult<NewGameResponse>> {
+  async newGame(
+    seed: number = 12345,
+    birth_datetime?: string,
+    city?: string,
+    timezone?: string,
+    occupation?: string
+  ): Promise<ApiResult<NewGameResponse>> {
+    const body: Record<string, unknown> = { seed }
+    if (birth_datetime) body.birth_datetime = birth_datetime
+    if (city) body.city = city
+    if (timezone) body.timezone = timezone
+    if (occupation) body.occupation = occupation
+
     return this.request<NewGameResponse>('/new_game', {
       method: 'POST',
-      body: JSON.stringify({ seed }),
+      body: JSON.stringify(body),
     });
   }
 

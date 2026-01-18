@@ -20,9 +20,10 @@ function App() {
   const [previousState, setPreviousState] = useState<GameState | null>(null)
   const { lang, t, changeLanguage } = useTranslation()
 
-  const handleNewGame = async (gameSeed: number = seed) => {
+  const handleNewGame = async (params?: { seed?: number; birth_datetime?: string; city?: string; timezone?: string; occupation?: string }) => {
     setApiError(null)
-    const result = await api.newGame(gameSeed)
+    const gameSeed = params?.seed || seed
+    const result = await api.newGame(gameSeed, params?.birth_datetime, params?.city, params?.timezone, params?.occupation)
     if (result.error) {
       setApiError(result.error)
       return
