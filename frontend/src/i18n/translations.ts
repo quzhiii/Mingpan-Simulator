@@ -55,6 +55,20 @@ export const translations = {
     stat_changes: { zh: '属性变化', en: 'Stat Changes' },
     recent_events: { zh: '最近事件', en: 'Recent Events' },
     events_count: { zh: '最近', en: 'Last' },
+    status_panel: { zh: '状态面板', en: 'Status Panel' },
+    life: { zh: '生命', en: 'Life' },
+    inventory_empty: { zh: '空空如也', en: 'Empty' },
+    backpack: { zh: '背包', en: 'Inventory' },
+    show_log: { zh: '显示事件日志', en: 'Show Event Log' },
+    hide_log: { zh: '隐藏事件日志', en: 'Hide Event Log' },
+    gather_spirit_herbs: { zh: '采集灵药', en: 'Gather Spirit Herbs' },
+    gather_herbs_desc2: { zh: '在当前区域采集灵草', en: 'Gather spirit herbs in current area' },
+    end_turn: { zh: '结束回合', en: 'End Turn' },
+    end_turn_desc: { zh: '推进时间，进入下一回合', en: 'Advance time, enter next turn' },
+    explore_plus: { zh: '探索 +1', en: 'Explore +1' },
+    cultivation_plus: { zh: '修为 +2', en: 'Cultivation +2' },
+    herbs_plus: { zh: '草药 +1', en: 'Herbs +1' },
+    essence_plus: { zh: '精气 +10', en: 'Essence +10' },
   },
 
   // Ending Page
@@ -78,6 +92,7 @@ export const translations = {
 
   // Locations
   locations: {
+    origin: { zh: '起点', en: 'Origin' },
     village: { zh: '村庄', en: 'Village' },
     town: { zh: '城镇', en: 'Town' },
     city: { zh: '城市', en: 'City' },
@@ -108,6 +123,7 @@ export const translations = {
 
   // Items
   items: {
+    potion: { zh: '丹药', en: 'Potion' },
     herb: { zh: '草药', en: 'Herb' },
     spirit_stone: { zh: '灵石', en: 'Spirit Stone' },
     pill: { zh: '丹药', en: 'Pill' },

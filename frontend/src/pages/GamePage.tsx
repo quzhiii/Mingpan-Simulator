@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import type { GameState } from '../api/client'
 import type { Language } from '../i18n/translations'
+import { getLocationName, getRealmName, getKarmaName, getItemName } from '../i18n/translations'
 
 interface GamePageProps {
   state: GameState
@@ -77,7 +78,7 @@ function GamePage({
           </h1>
           <div style={{ display: 'flex', gap: '16px', fontSize: '0.9rem' }}>
             <span className="text-muted">{t('common.turn')}: {turn}</span>
-            <span className="text-muted">{t('common.realm')}: {player.realm}</span>
+            <span className="text-muted">{t('common.realm')}: {getRealmName(player.realm, lang)}</span>
           </div>
         </div>
         <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
@@ -110,8 +111,8 @@ function GamePage({
           <div className="card" style={{ marginBottom: '24px' }}>
             <h2 style={{ marginBottom: '16px', color: '#c9a227' }}>{t('game.current_situation')}</h2>
             <p style={{ marginBottom: '16px' }}>
-              {lang === 'zh' ? '你位于' : 'You are at'} <strong className="text-accent">{player.location}</strong>，
-              {lang === 'zh' ? '当前境界' : 'Current realm'} <strong className="text-accent">{player.realm}</strong>。
+              {t('game.you_are_at')} <strong className="text-accent">{getLocationName(player.location, lang)}</strong>，
+              {t('game.current_realm_is')} <strong className="text-accent">{getRealmName(player.realm, lang)}</strong>。
             </p>
             <p className="text-muted text-small">
               {t('game.state_hash')}: {stateHash.slice(0, 16)}...
@@ -169,18 +170,18 @@ function GamePage({
                     {/* Location Change */}
                     {previousState.player.location !== state.player.location && (
                       <div style={{ fontSize: '13px' }}>
-                        <span style={{ color: '#888' }}>位置:</span>{' '}
+                        <span style={{ color: '#888' }}>{t('common.location')}:</span>{' '}
                         <span style={{ color: '#f59e0b' }}>
-                          {previousState.player.location} → {state.player.location}
+                          {getLocationName(previousState.player.location, lang)} → {getLocationName(state.player.location, lang)}
                         </span>
                       </div>
                     )}
                     {/* Realm Change */}
                     {previousState.player.realm !== state.player.realm && (
                       <div style={{ fontSize: '13px' }}>
-                        <span style={{ color: '#888' }}>境界:</span>{' '}
+                        <span style={{ color: '#888' }}>{t('common.realm')}:</span>{' '}
                         <span style={{ color: '#c9a227' }}>
-                          {previousState.player.realm} → {state.player.realm}
+                          {getRealmName(previousState.player.realm, lang)} → {getRealmName(state.player.realm, lang)}
                         </span>
                       </div>
                     )}
@@ -235,11 +236,11 @@ function GamePage({
                 onClick={() => onStep('move', { from: player.location, target: 'forest', turn: turn + 1 })}
               >
                 <div style={{ flex: 1, textAlign: 'left' }}>
-                  <div style={{ fontWeight: 600 }}>探索森林</div>
-                  <div className="text-small text-muted">前往森林区域寻找机缘</div>
+                  <div style={{ fontWeight: 600 }}>{t('game.explore_forest')}</div>
+                  <div className="text-small text-muted">{t('game.explore_forest_desc')}</div>
                 </div>
                 <div className="text-small" style={{ color: '#22c55e' }}>
-                  探索 +1
+                  {t('game.explore_plus')}
                 </div>
               </button>
 
@@ -249,11 +250,11 @@ function GamePage({
                 onClick={() => onStep('move', { from: player.location, target: 'mountain', turn: turn + 1 })}
               >
                 <div style={{ flex: 1, textAlign: 'left' }}>
-                  <div style={{ fontWeight: 600 }}>攀登仙山</div>
-                  <div className="text-small text-muted">前往山区寻找灵脉</div>
+                  <div style={{ fontWeight: 600 }}>{t('game.climb_mountain')}</div>
+                  <div className="text-small text-muted">{t('game.climb_mountain_desc')}</div>
                 </div>
                 <div className="text-small" style={{ color: '#22c55e' }}>
-                  修为 +2
+                  {t('game.cultivation_plus')}
                 </div>
               </button>
 
@@ -263,11 +264,11 @@ function GamePage({
                 onClick={() => onStep('loot', { item_id: 'herb', quantity: 1, turn: turn + 1 })}
               >
                 <div style={{ flex: 1, textAlign: 'left' }}>
-                  <div style={{ fontWeight: 600 }}>采集灵药</div>
-                  <div className="text-small text-muted">在当前区域采集灵草</div>
+                  <div style={{ fontWeight: 600 }}>{t('game.gather_spirit_herbs')}</div>
+                  <div className="text-small text-muted">{t('game.gather_herbs_desc2')}</div>
                 </div>
                 <div className="text-small" style={{ color: '#22c55e' }}>
-                  草药 +1
+                  {t('game.herbs_plus')}
                 </div>
               </button>
 
@@ -277,11 +278,11 @@ function GamePage({
                 onClick={() => onStep('rest', { turn: turn + 1 })}
               >
                 <div style={{ flex: 1, textAlign: 'left' }}>
-                  <div style={{ fontWeight: 600 }}>打坐修炼</div>
-                  <div className="text-small text-muted">原地打坐恢复精气</div>
+                  <div style={{ fontWeight: 600 }}>{t('game.meditate')}</div>
+                  <div className="text-small text-muted">{t('game.meditate_desc')}</div>
                 </div>
                 <div className="text-small" style={{ color: '#22c55e' }}>
-                  精气 +10
+                  {t('game.essence_plus')}
                 </div>
               </button>
 
@@ -291,8 +292,8 @@ function GamePage({
                 onClick={() => onStep('end_turn', { turn: turn + 1 })}
               >
                 <div style={{ flex: 1, textAlign: 'left' }}>
-                  <div style={{ fontWeight: 600 }}>结束回合</div>
-                  <div className="text-small text-muted">推进时间，进入下一回合</div>
+                  <div style={{ fontWeight: 600 }}>{t('game.end_turn')}</div>
+                  <div className="text-small text-muted">{t('game.end_turn_desc')}</div>
                 </div>
               </button>
             </div>
@@ -301,7 +302,7 @@ function GamePage({
           {/* Event Log (collapsible) */}
           {showLog && (
             <div className="card" style={{ marginTop: '24px' }}>
-              <h3 style={{ marginBottom: '16px' }}>最近事件</h3>
+              <h3 style={{ marginBottom: '16px' }}>{t('game.recent_events')}</h3>
               <div style={{ maxHeight: '300px', overflowY: 'auto', fontSize: '0.85rem' }}>
                 {recentEvents.length === 0 ? (
                   <p className="text-muted">暂无事件</p>
@@ -334,13 +335,13 @@ function GamePage({
           background: '#0a0a0a',
           overflowY: 'auto',
         }}>
-          <h2 style={{ marginBottom: '20px', fontSize: '1.1rem' }}>状态面板</h2>
+          <h2 style={{ marginBottom: '20px', fontSize: '1.1rem' }}>{t('game.status_panel')}</h2>
 
           {/* HP & Essence */}
           <div style={{ marginBottom: '24px' }}>
             <div style={{ marginBottom: '8px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem' }}>
-                <span>生命</span>
+                <span>{t('game.life')}</span>
                 <span>{player.hp / 1000}/{player.max_hp / 1000}</span>
               </div>
               <div style={{
@@ -383,11 +384,11 @@ function GamePage({
 
           {/* Karma */}
           <div style={{ marginBottom: '24px' }}>
-            <h3 style={{ fontSize: '1rem', marginBottom: '12px' }}>业力</h3>
+            <h3 style={{ fontSize: '1rem', marginBottom: '12px' }}>{t('common.karma')}</h3>
             {karmaDisplay.map(({ key, value, percent }) => (
               <div key={key} style={{ marginBottom: '8px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem' }}>
-                  <span className="text-muted">{key}</span>
+                  <span className="text-muted">{getKarmaName(key, lang)}</span>
                   <span>{value / 10000}%</span>
                 </div>
                 <div style={{
@@ -410,9 +411,9 @@ function GamePage({
 
           {/* Inventory */}
           <div style={{ marginBottom: '24px' }}>
-            <h3 style={{ fontSize: '1rem', marginBottom: '12px' }}>背包</h3>
+            <h3 style={{ fontSize: '1rem', marginBottom: '12px' }}>{t('game.backpack')}</h3>
             {Object.keys(player.inventory).length === 0 ? (
-              <p className="text-muted text-small">空空如也</p>
+              <p className="text-muted text-small">{t('game.inventory_empty')}</p>
             ) : (
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                 {Object.entries(player.inventory).map(([item, qty]) => (
@@ -425,7 +426,7 @@ function GamePage({
                       fontSize: '0.85rem',
                     }}
                   >
-                    {item} x{qty}
+                    {getItemName(item, lang)} x{qty}
                   </span>
                 ))}
               </div>
@@ -438,7 +439,7 @@ function GamePage({
             onClick={() => setShowLog(!showLog)}
             style={{ fontSize: '0.85rem' }}
           >
-            {showLog ? '隐藏' : '显示'} 事件日志
+            {showLog ? t('game.hide_log') : t('game.show_log')}
           </button>
         </aside>
       </div>
